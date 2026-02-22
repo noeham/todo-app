@@ -1,0 +1,246 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app-wrapper {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #111118;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 229, 255, 0.12);
+  font-family: 'Segoe UI', sans-serif;
+  color: #e8e8f0;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #6b6b80;
+  font-size: 0.9rem;
+}
+
+/* Formulaire */
+.add-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-task {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: #1a1a26;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 4px;
+  color: #e8e8f0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-task:focus {
+  border-color: #00e5ff;
+}
+
+.select-priority {
+  padding: 0.75rem;
+  background: #1a1a26;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 4px;
+  color: #e8e8f0;
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn-add {
+  padding: 0.75rem 1.25rem;
+  background: #00e5ff;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+.btn-add:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+/* Filtres */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.filter-group button {
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 4px;
+  color: #6b6b80;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-group button:hover {
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+.filter-group button.active {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+/* Liste */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: #1a1a26;
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+.todo-item:hover {
+  background: #1f1f30;
+}
+.todo-item.completed {
+  opacity: 0.5;
+}
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+}
+.todo-item.priority-high {
+  border-left-color: #ef4444;
+}
+.todo-item.priority-medium {
+  border-left-color: #f59e0b;
+}
+.todo-item.priority-low {
+  border-left-color: #22c55e;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #00e5ff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-title {
+  flex: 1;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.input-edit {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #00e5ff;
+  color: #e8e8f0;
+  font-size: 0.95rem;
+  outline: none;
+  padding: 0.1rem 0;
+}
+
+.priority-badge {
+  font-size: 0.85rem;
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: #6b6b80;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 2px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.btn-delete:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.empty {
+  text-align: center;
+  color: #6b6b80;
+  padding: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.list-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 229, 255, 0.08);
+  font-size: 0.8rem;
+  color: #6b6b80;
+}
+
+.btn-clear {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-clear:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+.select-priority-inline {
+  background: #1a1a26;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 4px;
+  color: #e8e8f0;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+  outline: none;
+}
+.select-priority-inline:hover {
+  border-color: #00e5ff;
+}

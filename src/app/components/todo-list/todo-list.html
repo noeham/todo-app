@@ -1,0 +1,102 @@
+<div class="app-wrapper">
+  <header>
+    <h1>📝 Ma Todo List</h1>
+    <p class="subtitle">{{ activeCount }} tâche(s) restante(s)</p>
+  </header>
+
+  <!-- Formulaire ajout -->
+  <div class="add-form">
+    <input
+      type="text"
+      [(ngModel)]="newTitle"
+      (keydown)="onKeydown($event)"
+      placeholder="Nouvelle tâche..."
+      class="input-task"
+    />
+    <select [(ngModel)]="newPriority" class="select-priority">
+      <option value="low">🟢 Basse</option>
+      <option value="medium">🟡 Moyenne</option>
+      <option value="high">🔴 Haute</option>
+    </select>
+    <button (click)="addTodo()" class="btn-add">Ajouter</button>
+  </div>
+
+  <!-- Filtres statut -->
+  <div class="filters">
+    <div class="filter-group">
+      <button (click)="setFilter('all')" [class.active]="filter === 'all'">Toutes</button>
+      <button (click)="setFilter('active')" [class.active]="filter === 'active'">Actives</button>
+      <button (click)="setFilter('completed')" [class.active]="filter === 'completed'">
+        Terminées
+      </button>
+    </div>
+    <div class="filter-group">
+      <button (click)="setPriorityFilter('all')" [class.active]="priorityFilter === 'all'">
+        Toutes priorités
+      </button>
+      <button (click)="setPriorityFilter('low')" [class.active]="priorityFilter === 'low'">
+        🟢
+      </button>
+      <button (click)="setPriorityFilter('medium')" [class.active]="priorityFilter === 'medium'">
+        🟡
+      </button>
+      <button (click)="setPriorityFilter('high')" [class.active]="priorityFilter === 'high'">
+        🔴
+      </button>
+    </div>
+  </div>
+
+  <!-- Liste -->
+  <ul class="todo-list">
+    <li
+      *ngFor="let todo of filteredTodos"
+      class="todo-item"
+      [class.completed]="todo.completed"
+      [class.priority-high]="todo.priority === 'high'"
+      [class.priority-medium]="todo.priority === 'medium'"
+      [class.priority-low]="todo.priority === 'low'"
+    >
+      <input
+        type="checkbox"
+        [checked]="todo.completed"
+        (change)="toggle(todo.id)"
+        class="checkbox"
+      />
+
+      <!-- Titre ou champ édition -->
+      <span *ngIf="editingId !== todo.id" class="todo-title" (dblclick)="startEdit(todo)">
+        {{ todo.title }}
+      </span>
+      <input
+        *ngIf="editingId === todo.id"
+        type="text"
+        [(ngModel)]="editingTitle"
+        (keydown)="onEditKeydown($event, todo.id)"
+        (blur)="saveEdit(todo.id)"
+        class="input-edit"
+        autofocus
+      />
+
+      <!-- Sélecteur de priorité inline -->
+      <select
+        [(ngModel)]="todo.priority"
+        (ngModelChange)="changePriority(todo.id, $event)"
+        class="select-priority-inline"
+      >
+        <option value="low">🟢</option>
+        <option value="medium">🟡</option>
+        <option value="high">🔴</option>
+      </select>
+
+      <button (click)="delete(todo.id)" class="btn-delete">✕</button>
+    </li>
+
+    <li *ngIf="filteredTodos.length === 0" class="empty">Aucune tâche ici 👌</li>
+  </ul>
+
+  <!-- Footer -->
+  <div class="list-footer" *ngIf="completedCount > 0">
+    <span>{{ completedCount }} terminée(s)</span>
+    <button (click)="clearCompleted()" class="btn-clear">Effacer terminées</button>
+  </div>
+</div>
